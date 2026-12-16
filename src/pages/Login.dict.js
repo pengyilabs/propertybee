@@ -28,6 +28,7 @@ export default {
     rp_back: '返回登录',
     rp_continue: '进入工作台',
     rp_page_title: '重置密码 — 房蜂 · Property Bee',
+    tb_language: '语言',
     login_page_title: '登录 — 房蜂 · Property Bee',
   },
   en: {
@@ -60,6 +61,7 @@ export default {
     rp_back: 'Back to sign in',
     rp_continue: 'Go to the workspace',
     rp_page_title: 'Reset password — Property Bee',
+    tb_language: 'Language',
     login_page_title: 'Login — Property Bee',
   },
   fr: {
@@ -92,6 +94,7 @@ export default {
     rp_back: 'Retour à la connexion',
     rp_continue: "Aller à l'espace de travail",
     rp_page_title: 'Mot de passe — Property Bee',
+    tb_language: 'Langue',
     login_page_title: 'Connexion — Property Bee',
   },
   es: {
@@ -124,6 +127,7 @@ export default {
     rp_back: 'Volver al acceso',
     rp_continue: 'Ir al espacio de trabajo',
     rp_page_title: 'Contraseña — Property Bee',
+    tb_language: 'Idioma',
     login_page_title: 'Acceso — Property Bee',
   },
 };
