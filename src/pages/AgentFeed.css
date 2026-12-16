@@ -27,7 +27,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  max-width: 1240px;
+  max-width: none;
   margin: 0 auto;
 }
 
@@ -113,7 +113,7 @@
 
 .af-feed {
   padding: 16px;
-  max-width: 1240px;
+  max-width: none;
   margin: 0 auto;
 }
 

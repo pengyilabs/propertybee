@@ -6,6 +6,8 @@ import Listings from './pages/Listings.jsx';
 import Buildings from './pages/Buildings.jsx';
 import Agents from './pages/Agents.jsx';
 import Account from './pages/Account.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
+import AppShell from './components/AppShell.jsx';
 import { bootstrapSession, getRole } from './lib/session.js';
 import { supabase } from './lib/supabase.js';
 
@@ -45,16 +47,12 @@ function useBootstrapped() {
   return state;
 }
 
-function RequireAuth({ children, status }) {
+// Signed-in pages share the sidebar shell. The agent roster is owner-only.
+function Authed({ status, ownerOnly, children }) {
   if (status === 'loading') return <div style={LOADING_STYLE} />;
   if (status !== 'in') return <Navigate to="/login" replace />;
-  return children;
-}
-
-// M5 roles: the agent roster page is owner-only.
-function RequireOwner({ children }) {
-  if (getRole() === 'agent') return <Navigate to="/listings" replace />;
-  return children;
+  if (ownerOnly && getRole() === 'agent') return <Navigate to="/listings" replace />;
+  return <AppShell>{children}</AppShell>;
 }
 
 export default function App() {
@@ -63,55 +61,54 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={status === 'in' ? <Navigate to="/" replace /> : <LoginPage />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route
         path="/"
         element={
-          <RequireAuth status={status}>
+          <Authed status={status}>
             <Listings />
-          </RequireAuth>
+          </Authed>
         }
       />
       <Route
         path="/listings"
         element={
-          <RequireAuth status={status}>
+          <Authed status={status}>
             <Listings />
-          </RequireAuth>
+          </Authed>
         }
       />
       <Route
         path="/buildings"
         element={
-          <RequireAuth status={status}>
+          <Authed status={status}>
             <Buildings />
-          </RequireAuth>
+          </Authed>
         }
       />
       <Route path="/dashboard" element={<Navigate to="/" replace />} />
       <Route
-        path="/account"
-        element={
-          <RequireAuth status={status}>
-            <Account />
-          </RequireAuth>
-        }
-      />
-      <Route
         path="/feed"
         element={
-          <RequireAuth status={status}>
+          <Authed status={status}>
             <AgentFeed />
-          </RequireAuth>
+          </Authed>
         }
       />
       <Route
         path="/agents"
         element={
-          <RequireAuth status={status}>
-            <RequireOwner>
-              <Agents />
-            </RequireOwner>
-          </RequireAuth>
+          <Authed status={status} ownerOnly>
+            <Agents />
+          </Authed>
+        }
+      />
+      <Route
+        path="/account"
+        element={
+          <Authed status={status}>
+            <Account />
+          </Authed>
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />

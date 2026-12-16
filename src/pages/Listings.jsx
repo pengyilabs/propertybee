@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../lib/i18n.jsx';
-import TopBar from '../components/TopBar.jsx';
 import {
   subscribe,
   listListings,
@@ -551,7 +550,6 @@ export default function Listings() {
 
   return (
     <div className="ls-page">
-      <TopBar />
 
       <header className="ls-header">
         <div className="ls-header-bar">

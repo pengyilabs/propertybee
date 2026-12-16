@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '../lib/i18n.jsx';
-import { signIn } from '../lib/session.js';
+import { signIn, requestPasswordReset } from '../lib/session.js';
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
 import './Login.css';
 
@@ -12,6 +12,8 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [mode, setMode] = useState('signin');
+  const [sent, setSent] = useState(false);
 
   useEffect(() => {
     document.title = t('login_page_title');
@@ -27,6 +29,21 @@ export default function LoginPage() {
       navigate('/', { replace: true });
     } catch (err) {
       setError(err && err.message === 'NO_MEMBERSHIP' ? t('err_no_membership') : t('err_invalid'));
+      setBusy(false);
+    }
+  }
+
+  async function handleReset(e) {
+    e.preventDefault();
+    if (busy) return;
+    setError('');
+    setBusy(true);
+    try {
+      await requestPasswordReset(email.trim());
+      setSent(true);
+    } catch (err) {
+      setError(t('forgot_error'));
+    } finally {
       setBusy(false);
     }
   }
@@ -53,46 +70,102 @@ export default function LoginPage() {
             </div>
 
             <span className="login-eyebrow">{t('eyebrow')}</span>
-            <h2 className="login-title">{t('title')}</h2>
-            <p className="login-sub">{t('sub')}</p>
+            <h2 className="login-title">{mode === 'forgot' ? t('forgot_title') : t('title')}</h2>
+            <p className="login-sub">{mode === 'forgot' ? t('forgot_hint') : t('sub')}</p>
 
-            <form className="auth-form" onSubmit={handleSubmit}>
-              <label className="auth-field">
-                <span className="auth-label">{t('field_email')}</span>
-                <input
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                />
-              </label>
+            {mode === 'signin' ? (
+              <form className="auth-form" onSubmit={handleSubmit}>
+                <label className="auth-field">
+                  <span className="auth-label">{t('field_email')}</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                  />
+                </label>
 
-              <label className="auth-field">
-                <span className="auth-label">{t('field_password')}</span>
-                <input
-                  type="password"
-                  name="password"
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                />
-              </label>
+                <label className="auth-field">
+                  <span className="auth-label">{t('field_password')}</span>
+                  <input
+                    type="password"
+                    name="password"
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                  />
+                </label>
 
-              {error ? (
-                <p className="auth-error" role="alert">
-                  {error}
+                {error ? (
+                  <p className="auth-error" role="alert">
+                    {error}
+                  </p>
+                ) : null}
+
+                <button type="submit" className="auth-submit" disabled={busy}>
+                  {busy ? t('signing_in') : t('sign_in')}
+                </button>
+
+                <p className="auth-alt">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('forgot');
+                      setSent(false);
+                      setError('');
+                    }}
+                  >
+                    {t('forgot_link')}
+                  </button>
                 </p>
-              ) : null}
+              </form>
+            ) : (
+              <form className="auth-form" onSubmit={handleReset}>
+                <label className="auth-field">
+                  <span className="auth-label">{t('field_email')}</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                  />
+                </label>
 
-              <button type="submit" className="auth-submit" disabled={busy}>
-                {busy ? t('signing_in') : t('sign_in')}
-              </button>
-            </form>
+                {sent ? <p className="auth-notice">{t('forgot_sent')}</p> : null}
+                {error ? (
+                  <p className="auth-error" role="alert">
+                    {error}
+                  </p>
+                ) : null}
+
+                {!sent ? (
+                  <button type="submit" className="auth-submit" disabled={busy}>
+                    {busy ? t('forgot_sending') : t('forgot_send')}
+                  </button>
+                ) : null}
+
+                <p className="auth-alt">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('signin');
+                      setSent(false);
+                      setError('');
+                    }}
+                  >
+                    {t('forgot_back')}
+                  </button>
+                </p>
+              </form>
+            )}
 
             <p className="login-note">
               <svg viewBox="0 0 24 24">

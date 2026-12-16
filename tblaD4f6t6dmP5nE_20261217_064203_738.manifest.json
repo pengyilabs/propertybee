@@ -1,0 +1,190 @@
+{
+  "manifest_version": "v1",
+  "format": "ndjson",
+  "base_token": "APQmbzsGTaTGWlsWteGcou32n3b",
+  "table_id": "tblaD4f6t6dmP5nE",
+  "rev": 11,
+  "timezone": "Asia/Shanghai",
+  "query_context": {
+    "field_scope": "all_fields",
+    "record_scope": "all_records"
+  },
+  "requested_limit": 2000,
+  "records_count": 5,
+  "page_count": 1,
+  "has_more": false,
+  "record_file": "/workspace/tblaD4f6t6dmP5nE_20261217_064203_738.ndjson",
+  "record_file_size_bytes": 2736,
+  "manifest_file": "/workspace/tblaD4f6t6dmP5nE_20261217_064203_738.manifest.json",
+  "columns": {
+    "Cost per listing USD / month": {
+      "field_id": "fldnzaJw9M",
+      "field_type": "formula",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 11
+      },
+      "example": "0.006097148"
+    },
+    "Cost per video USD / month": {
+      "field_id": "fld9HsvRy8",
+      "field_type": "formula",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 11
+      },
+      "example": "0.006097148"
+    },
+    "Egress GB": {
+      "field_id": "fld4QT1FX3",
+      "field_type": "formula",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 10
+      },
+      "example": "1.171875"
+    },
+    "Egress cost USD": {
+      "field_id": "fldqWZpSrv",
+      "field_type": "formula",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 11
+      },
+      "example": "1.0546875"
+    },
+    "Listings": {
+      "field_id": "fld5F4o5uH",
+      "field_type": "number",
+      "physical_type": "number|null",
+      "stats": {
+        "null_count": 0,
+        "min": 10,
+        "max": 300,
+        "avg": 98
+      },
+      "example": 20
+    },
+    "Notes": {
+      "field_id": "fld4XX0DDn",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 109
+      },
+      "example": "Matches the live Pro tier: 60 listings, 1 video each, 5 views per clip."
+    },
+    "Photo size MB": {
+      "field_id": "fldhKGeuF8",
+      "field_type": "number",
+      "physical_type": "number|null",
+      "stats": {
+        "null_count": 0,
+        "min": 1.2,
+        "max": 1.2,
+        "avg": 1.2
+      },
+      "example": 1.2
+    },
+    "Photos per listing": {
+      "field_id": "fldEVt4cUt",
+      "field_type": "number",
+      "physical_type": "number|null",
+      "stats": {
+        "null_count": 0,
+        "min": 8,
+        "max": 10,
+        "avg": 8.4
+      },
+      "example": 8
+    },
+    "Scenario": {
+      "field_id": "fldbAzs52c",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 41
+      },
+      "example": "Pilot · MOYA (1 agency)"
+    },
+    "Storage GB": {
+      "field_id": "fldcP6GHNJ",
+      "field_type": "formula",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 10
+      },
+      "example": "2.90625"
+    },
+    "Storage cost USD": {
+      "field_id": "fldvu5c46n",
+      "field_type": "formula",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 11
+      },
+      "example": "0.016474219"
+    },
+    "Total cost USD / month": {
+      "field_id": "fldejQkSKd",
+      "field_type": "formula",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 11
+      },
+      "example": "0.121942969"
+    },
+    "Video size MB": {
+      "field_id": "fldImiGIbx",
+      "field_type": "number",
+      "physical_type": "number|null",
+      "stats": {
+        "null_count": 0,
+        "min": 30,
+        "max": 50,
+        "avg": 38
+      },
+      "example": 30
+    },
+    "Videos per listing": {
+      "field_id": "fld2adyfvv",
+      "field_type": "number",
+      "physical_type": "number|null",
+      "stats": {
+        "null_count": 0,
+        "min": 1,
+        "max": 1,
+        "avg": 1
+      },
+      "example": 1
+    },
+    "Views per video / month": {
+      "field_id": "fldLKAs40z",
+      "field_type": "number",
+      "physical_type": "number|null",
+      "stats": {
+        "null_count": 0,
+        "min": 2,
+        "max": 8,
+        "avg": 4.6
+      },
+      "example": 2
+    },
+    "record_id": {
+      "physical_type": "string",
+      "stats": {
+        "max_length": 16
+      },
+      "example": "reczz28mO25y7My1"
+    }
+  }
+}

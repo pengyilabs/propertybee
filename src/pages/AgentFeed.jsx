@@ -17,7 +17,6 @@ import {
 } from '../lib/store.js';
 import { generateDrafts, generatePostText, MAX_POSTS_PER_LISTING } from '../lib/generate.js';
 import { getRole, getAgentId } from '../lib/session.js';
-import TopBar from '../components/TopBar.jsx';
 import './AgentFeed.css';
 
 const IMG = '/images/listings/';
@@ -1164,7 +1163,6 @@ export default function AgentFeed() {
 
   return (
     <div className="af-page">
-      <TopBar />
 
       <header className="af-header">
         <div className="af-header-bar">
