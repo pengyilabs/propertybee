@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  max-width: 1240px;
+  max-width: none;
   margin: 0 auto;
   padding: 15px 28px;
 }
@@ -127,7 +127,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  max-width: 1240px;
+  max-width: none;
   width: 100%;
   margin: 0 auto;
   padding: 12px 28px 4px;
@@ -256,7 +256,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
   gap: 22px;
-  max-width: 1240px;
+  max-width: none;
   width: 100%;
   margin: 10px auto 0;
   padding: 0 28px;
@@ -440,7 +440,6 @@
 }
 .ls-page .ls-table-wrap {
   width: calc(100% - 56px);
-  max-width: 1184px;
   margin: 10px auto 0;
   overflow-x: auto;
 }
@@ -824,7 +823,7 @@
 
 /* ── Footer ── */
 .ls-page .ls-foot {
-  max-width: 1240px;
+  max-width: none;
   width: 100%;
   margin: 36px auto 0;
   padding: 22px 28px 30px;

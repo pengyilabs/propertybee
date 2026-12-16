@@ -66,6 +66,41 @@ export async function changePassword(nextPassword) {
   if (error) throw error;
 }
 
+// Sends the recovery email. The link comes back to /reset-password with the
+// tokens in the URL hash, which that page turns into a session.
+export async function requestPasswordReset(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + '/reset-password',
+  });
+  if (error) throw error;
+}
+
+// Recovers the session from a recovery link. Returns false when the URL has
+// no usable tokens (expired or already-consumed link).
+export async function adoptRecoveryLink() {
+  const hash = window.location.hash.replace(/^#/, '');
+  const params = new URLSearchParams(hash);
+  const accessToken = params.get('access_token');
+  const refreshToken = params.get('refresh_token');
+  if (accessToken && refreshToken) {
+    const { error } = await supabase.auth.setSession({
+      access_token: accessToken,
+      refresh_token: refreshToken,
+    });
+    return !error;
+  }
+  const code = new URLSearchParams(window.location.search).get('code');
+  if (code) {
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    return !error;
+  }
+  // Already signed in (or the session was restored from storage).
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  return !!session;
+}
+
 export function getRole() {
   try {
     return sessionStorage.getItem('pp-role') || 'owner';

@@ -251,3 +251,38 @@
     align-items: flex-start;
   }
 }
+
+.login-page .auth-done {
+  margin: -4px 0 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #067647;
+  background: #ecfdf3;
+  border: 1px solid #abefc6;
+  border-radius: var(--radius-md);
+}
+.login-page .auth-alt {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+}
+.login-page .auth-alt button {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.login-page .auth-notice {
+  margin-top: 18px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--accent-soft);
+  border-radius: var(--radius-md);
+}

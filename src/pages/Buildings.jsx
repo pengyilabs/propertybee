@@ -1,6 +1,5 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { useLang } from '../lib/i18n.jsx';
-import TopBar from '../components/TopBar.jsx';
 import {
   subscribe,
   listBuildings,
@@ -151,7 +150,6 @@ export default function Buildings() {
 
   return (
     <div className="bg-page">
-      <TopBar />
 
       <header className="bg-header">
         <div className="bg-header-bar">

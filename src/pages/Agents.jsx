@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLang } from '../lib/i18n.jsx';
-import TopBar from '../components/TopBar.jsx';
 import { subscribe, listAgents, createAgent, updateAgent, deleteAgent } from '../lib/store.js';
 import './Agents.css';
 
@@ -71,7 +70,6 @@ export default function Agents() {
 
   return (
     <div className="ag-page">
-      <TopBar />
 
       <header className="ag-header">
         <div className="ag-header-bar">

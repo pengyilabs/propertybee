@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../lib/i18n.jsx';
-import TopBar from '../components/TopBar.jsx';
 import { changePassword, getRole, getMemberName } from '../lib/session.js';
 import { getCompany } from '../lib/store.js';
 import { supabase } from '../lib/supabase.js';
@@ -63,7 +62,6 @@ export default function Account() {
 
   return (
     <div className="ac-page">
-      <TopBar />
       <main className="ac-main">
         <header className="ac-head">
           <h1 className="ac-title">{t('ac_title')}</h1>
