@@ -1527,3 +1527,41 @@
   margin-left: 20px;
   margin-right: 20px;
 }
+
+/* ── Video block inside the photo section ── */
+.ls-page .ls-video-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ls-page .ls-video-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+}
+.ls-page .ls-video-item video {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  background: #000;
+}
+.ls-page .ls-video-item .ls-photo-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.ls-page .ls-video-add {
+  align-self: flex-start;
+}
+.ls-page .ls-video-busy {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.ls-page .ls-video-error {
+  color: #b42318;
+}

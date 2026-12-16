@@ -13,6 +13,7 @@ import {
   listAgents,
   agentDisplayNames,
   listBuildings,
+  uploadVideo,
   PET_POLICIES,
   DEAL_MODES,
 } from '../lib/store.js';
@@ -114,6 +115,7 @@ const EMPTY_FORM = {
   isOwnerProperty: false,
   photos: [],
   cover: '',
+  videos: [],
   agentIds: [],
   ownerName: '',
   ownerPhone: '',
@@ -176,6 +178,8 @@ export default function Listings() {
   const [agents, setAgents] = useState([]);
   const [buildings, setBuildings] = useState([]);
   const [gallery, setGallery] = useState(null);
+  const [videoBusy, setVideoBusy] = useState(false);
+  const [videoError, setVideoError] = useState('');
   const reqRef = useRef(0);
 
   useEffect(() => {
@@ -297,6 +301,28 @@ export default function Listings() {
     });
   }
 
+  // Videos go to storage as soon as they are picked: a 40 MB file must not be
+  // held in the form as a data URL.
+  async function addVideo(e) {
+    const file = (e.target.files || [])[0];
+    e.target.value = '';
+    if (!file) return;
+    setVideoError('');
+    setVideoBusy(true);
+    try {
+      const url = await uploadVideo(file);
+      setForm((f) => ({ ...f, videos: (f.videos || []).concat(url) }));
+    } catch (err) {
+      setVideoError(t('ls_video_error'));
+    } finally {
+      setVideoBusy(false);
+    }
+  }
+
+  function removeVideo(url) {
+    setForm((f) => ({ ...f, videos: (f.videos || []).filter((v) => v !== url) }));
+  }
+
   function setCover(img) {
     setForm((f) => (f.photos.indexOf(img) >= 0 ? { ...f, cover: img } : f));
   }
@@ -371,6 +397,7 @@ export default function Listings() {
       isOwnerProperty: !!item.isOwnerProperty,
       photos: (item.photos || []).slice(),
       cover: item.cover || '',
+      videos: (item.videos || []).slice(),
       agentIds: (item.agentIds || []).slice(),
       ownerName: item.ownerName || '',
       ownerPhone: item.ownerPhone || '',
@@ -486,6 +513,7 @@ export default function Listings() {
       isOwnerProperty: !!form.isOwnerProperty,
       photos,
       cover: photos.indexOf(form.cover) >= 0 ? form.cover : photos[0],
+      videos: (form.videos || []).slice(),
       agentIds: form.agentIds.slice(),
       agent: agentDisplayNames(form.agentIds),
       ownerName: form.ownerName.trim(),
@@ -1222,6 +1250,38 @@ export default function Listings() {
                   </label>
                 </div>
                 {form.photos.length === 0 ? <p className="ls-img-hint">{t('ls_photos_empty')}</p> : null}
+
+                <div className="ls-video-block">
+                  <span className="ls-label">{t('ls_videos_title')}</span>
+                  <p className="ls-img-hint">{t('ls_videos_hint')}</p>
+                  {(form.videos || []).map((url) => (
+                    <div key={url} className="ls-video-item">
+                      <video src={url} controls preload="metadata" />
+                      <button
+                        type="button"
+                        className="ls-photo-btn ls-photo-btn-danger"
+                        onClick={() => removeVideo(url)}
+                        title={t('ls_photos_delete')}
+                        aria-label={t('ls_photos_delete')}
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <polyline points="3 6 5 6 21 6" />
+                          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                          <path d="M10 11v6M14 11v6" />
+                        </svg>
+                      </button>
+                    </div>
+                  ))}
+                  <label className={'ls-photo-add ls-video-add' + (videoBusy ? ' ls-video-busy' : '')}>
+                    <input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={addVideo} disabled={videoBusy} />
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="6" width="14" height="12" rx="2" />
+                      <path d="M16 11l6-3v8l-6-3z" />
+                    </svg>
+                    <span>{videoBusy ? t('ls_videos_uploading') : t('ls_videos_add')}</span>
+                  </label>
+                  {videoError ? <p className="ls-img-hint ls-video-error">{videoError}</p> : null}
+                </div>
               </fieldset>
 
               <fieldset className="ls-form-section">
