@@ -11,6 +11,7 @@ import {
   AMENITIES,
 } from '../lib/store.js';
 import { getRole } from '../lib/session.js';
+import Loading from '../components/Loading.jsx';
 import './Buildings.css';
 
 const EMPTY_FORM = {
@@ -30,6 +31,7 @@ export default function Buildings() {
   const isAgent = getRole() === 'agent';
 
   const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [unitsMap, setUnitsMap] = useState({});
   const [modal, setModal] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -38,6 +40,7 @@ export default function Buildings() {
   const [detail, setDetail] = useState(null);
 
   const refresh = useCallback(async () => {
+    setLoading(true);
     const blds = await listBuildings();
     const map = {};
     await Promise.all(
@@ -47,6 +50,7 @@ export default function Buildings() {
     );
     setItems(blds);
     setUnitsMap(map);
+    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -170,6 +174,9 @@ export default function Buildings() {
         <p className="bg-subheading">{t('bg_subheading')}</p>
       </header>
 
+      {loading && items.length === 0 ? (
+        <Loading label={t('bg_loading')} count={6} />
+      ) : (
       <section className="bg-grid">
         {items.map((item) => {
           const unitList = unitsMap[item.id] || [];
@@ -234,8 +241,9 @@ export default function Buildings() {
           );
         })}
       </section>
+      )}
 
-      {items.length === 0 ? (
+      {!loading && items.length === 0 ? (
         <div className="bg-empty">
           <h2 className="bg-empty-title">{t('bg_empty_title')}</h2>
           <p className="bg-empty-body">{t('bg_empty_body')}</p>

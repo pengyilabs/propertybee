@@ -1,5 +1,6 @@
 export default {
   zh: {
+    bg_loading: '正在加载楼盘…',
     bg_page_title: '楼盘管理 — 房蜂 · Property Bee',
     bg_eyebrow: '楼盘',
     bg_heading: '楼盘管理',
@@ -54,6 +55,7 @@ export default {
     bg_empty_body: '新增一个楼盘，开始整理你的楼盘档案。',
   },
   en: {
+    bg_loading: 'Loading buildings…',
     bg_page_title: 'Buildings — Property Bee',
     bg_eyebrow: 'Buildings',
     bg_heading: 'Building management',
@@ -109,6 +111,7 @@ export default {
     bg_empty_body: 'Add a building to start organizing your building portfolio.',
   },
   fr: {
+    bg_loading: 'Chargement des immeubles…',
     bg_page_title: 'Immeubles — Property Bee',
     bg_eyebrow: 'Immeubles',
     bg_heading: 'Gestion des immeubles',
@@ -164,6 +167,7 @@ export default {
     bg_empty_body: 'Ajoutez un immeuble pour commencer à organiser votre portefeuille.',
   },
   es: {
+    bg_loading: 'Cargando edificios…',
     bg_page_title: 'Edificios — Property Bee',
     bg_eyebrow: 'Edificios',
     bg_heading: 'Gestión de edificios',

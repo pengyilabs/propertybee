@@ -1,5 +1,6 @@
 export default {
   zh: {
+    ls_loading: '正在加载房源…',
     ls_page_title: '房源管理 — 房蜂 · Property Bee',
     ls_brand_name: '房蜂',
     ls_brand_foot: '© 2026 Property Bee · 房蜂',
@@ -145,6 +146,7 @@ export default {
     ls_empty_clear: '清除筛选',
   },
   en: {
+    ls_loading: 'Loading listings…',
     ls_page_title: 'Listings — Property Bee',
     ls_brand_name: 'Property Bee',
     ls_brand_foot: '© 2026 Property Bee Real Estate',
@@ -290,6 +292,7 @@ export default {
     ls_empty_clear: 'Clear filters',
   },
   fr: {
+    ls_loading: 'Chargement des annonces…',
     ls_page_title: 'Annonces — Property Bee',
     ls_brand_name: 'Property Bee',
     ls_brand_foot: '© 2026 Property Bee Immobilier',
@@ -436,6 +439,7 @@ export default {
     ls_empty_clear: 'Effacer les filtres',
   },
   es: {
+    ls_loading: 'Cargando anuncios…',
     ls_page_title: 'Anuncios — Property Bee',
     ls_brand_name: 'Property Bee',
     ls_brand_foot: '© 2026 Property Bee Inmobiliaria',
