@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { useLang } from '../lib/i18n.jsx';
-import { getRole } from '../lib/session.js';
+import { getRole, signOut } from '../lib/session.js';
 import './TopBar.css';
 
 export default function TopBar() {
@@ -12,11 +12,8 @@ export default function TopBar() {
   // M5 roles: the agent roster is owner-only.
   const isAgent = getRole() === 'agent';
 
-  function handleLogout() {
-    try {
-      sessionStorage.removeItem('pp-role');
-      sessionStorage.removeItem('pp-agent-id');
-    } catch (e) {}
+  async function handleLogout() {
+    await signOut();
     navigate('/login');
   }
 
@@ -26,7 +23,7 @@ export default function TopBar() {
     <header className="tb-header">
       <div className="tb-topbar">
         <Link to="/" className="tb-brand">
-          <span className="tb-brand-logo">加</span>
+          <span className="tb-brand-logo">蜂</span>
           <span className="tb-brand-name">{t('ls_brand_name')}</span>
         </Link>
         <nav className="tb-nav">

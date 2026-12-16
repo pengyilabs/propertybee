@@ -1,17 +1,52 @@
+import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import LoginPage from './pages/Login.jsx';
 import AgentFeed from './pages/AgentFeed.jsx';
 import Listings from './pages/Listings.jsx';
 import Buildings from './pages/Buildings.jsx';
 import Agents from './pages/Agents.jsx';
-import { getRole } from './lib/session.js';
+import { bootstrapSession, getRole } from './lib/session.js';
+import { supabase } from './lib/supabase.js';
 
-function RequireRole({ children }) {
-  let role = null;
-  try {
-    role = sessionStorage.getItem('pp-role');
-  } catch (e) {}
-  if (!role) return <Navigate to="/login" replace />;
+const LOADING_STYLE = { minHeight: '100vh', background: '#0f1115' };
+
+// Holds the router until Supabase has told us who is signed in, so pages never
+// render against an empty session and bounce to /login by mistake. Sign-in and
+// sign-out elsewhere in the app arrive through the auth listener.
+function useBootstrapped() {
+  const [state, setState] = useState('loading');
+  useEffect(() => {
+    let alive = true;
+    bootstrapSession()
+      .then((ctx) => {
+        if (alive) setState(ctx ? 'in' : 'out');
+      })
+      .catch(() => {
+        if (alive) setState('out');
+      });
+
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') setState('out');
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        bootstrapSession()
+          .then((ctx) => {
+            if (alive) setState(ctx ? 'in' : 'out');
+          })
+          .catch(() => {});
+      }
+    });
+
+    return () => {
+      alive = false;
+      data.subscription.unsubscribe();
+    };
+  }, []);
+  return state;
+}
+
+function RequireAuth({ children, status }) {
+  if (status === 'loading') return <div style={LOADING_STYLE} />;
+  if (status !== 'in') return <Navigate to="/login" replace />;
   return children;
 }
 
@@ -22,50 +57,52 @@ function RequireOwner({ children }) {
 }
 
 export default function App() {
+  const status = useBootstrapped();
+
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
+      <Route path="/login" element={status === 'in' ? <Navigate to="/" replace /> : <LoginPage />} />
       <Route
         path="/"
         element={
-          <RequireRole>
+          <RequireAuth status={status}>
             <Listings />
-          </RequireRole>
+          </RequireAuth>
         }
       />
       <Route
         path="/listings"
         element={
-          <RequireRole>
+          <RequireAuth status={status}>
             <Listings />
-          </RequireRole>
+          </RequireAuth>
         }
       />
       <Route
         path="/buildings"
         element={
-          <RequireRole>
+          <RequireAuth status={status}>
             <Buildings />
-          </RequireRole>
+          </RequireAuth>
         }
       />
       <Route path="/dashboard" element={<Navigate to="/" replace />} />
       <Route
         path="/feed"
         element={
-          <RequireRole>
+          <RequireAuth status={status}>
             <AgentFeed />
-          </RequireRole>
+          </RequireAuth>
         }
       />
       <Route
         path="/agents"
         element={
-          <RequireRole>
+          <RequireAuth status={status}>
             <RequireOwner>
               <Agents />
             </RequireOwner>
-          </RequireRole>
+          </RequireAuth>
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />

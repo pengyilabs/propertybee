@@ -130,197 +130,80 @@
   color: var(--muted);
 }
 
-.login-page .roles {
+.login-page .auth-form {
   margin-top: 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-.login-page .role-card {
-  display: flex;
-  align-items: center;
   gap: 16px;
-  padding: 18px 20px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  transition:
-    border-color var(--motion),
-    box-shadow var(--motion),
-    transform var(--motion);
 }
-.login-page .role-card:hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-card);
-  transform: translateY(-2px);
-}
-.login-page .role-card:active {
-  transform: scale(0.99);
-}
-.login-page .role-card:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--fg);
-}
-.login-page .role-icon {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
-  border-radius: var(--radius-md);
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.login-page .role-icon svg {
-  width: 22px;
-  height: 22px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.login-page .role-body {
-  flex: 1;
-  min-width: 0;
-}
-.login-page .role-name {
-  display: block;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.login-page .role-desc {
-  display: block;
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.login-page .role-side {
+.login-page .auth-field {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  flex-shrink: 0;
+  gap: 7px;
 }
-.login-page .role-tag {
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.login-page .role-arrow {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--surface-warm);
-  color: var(--fg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--motion);
-}
-.login-page .role-arrow svg {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.login-page .role-card:hover .role-arrow {
-  background: var(--accent);
-  color: #fff;
-}
-
-/* ── Agent identity picker (expands in place under the Agent card) ── */
-.login-page .agent-pick {
-  margin: -4px 0 0;
-  padding: 14px 16px 12px;
-  background: var(--bg);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  animation: login-rise 0.3s cubic-bezier(0.2, 0, 0, 1) backwards;
-}
-.login-page .agent-pick-title {
+.login-page .auth-label {
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted);
 }
-.login-page .agent-pick-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+.login-page .auth-field input {
+  width: 100%;
+  padding: 13px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--fg);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--surface-warm);
-  cursor: pointer;
-  font: inherit;
-  color: inherit;
   transition:
     border-color var(--motion),
     box-shadow var(--motion);
 }
-.login-page .agent-pick-item:hover {
+.login-page .auth-field input::placeholder {
+  color: var(--meta);
+}
+.login-page .auth-field input:focus {
+  outline: none;
   border-color: var(--accent);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
-.login-page .agent-pick-avatar {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
-}
-.login-page .agent-pick-name {
-  flex: 1;
-  text-align: left;
-  font-size: 14px;
-  font-weight: 600;
-}
-.login-page .agent-pick-item .role-arrow {
-  width: 24px;
-  height: 24px;
-}
-.login-page .agent-pick-empty {
+.login-page .auth-error {
+  margin: -4px 0 0;
+  padding: 10px 12px;
   font-size: 13px;
-  color: var(--muted);
-  margin: 2px 0;
+  line-height: 1.45;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: var(--radius-md);
 }
-.login-page .agent-pick-cancel {
-  align-self: flex-start;
-  border: none;
-  background: none;
-  padding: 4px 2px;
+.login-page .auth-submit {
+  margin-top: 4px;
+  padding: 14px 18px;
   font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  text-decoration: underline;
+  transition:
+    filter var(--motion),
+    transform var(--motion);
 }
-.login-page .agent-pick-cancel:hover {
-  color: var(--accent);
+.login-page .auth-submit:hover:not(:disabled) {
+  filter: brightness(1.06);
 }
-
+.login-page .auth-submit:active:not(:disabled) {
+  transform: scale(0.995);
+}
+.login-page .auth-submit:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
 .login-page .login-note {
   margin-top: 26px;
   font-size: 12px;
@@ -366,10 +249,5 @@
   .login-page .login-panel {
     padding: 28px 20px 40px;
     align-items: flex-start;
-  }
-}
-@media (max-width: 420px) {
-  .login-page .role-side .role-tag {
-    display: none;
   }
 }
