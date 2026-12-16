@@ -59,6 +59,13 @@ export async function signOut() {
   clearCache();
 }
 
+// Used by the account page. Supabase re-hashes and stores the new password and
+// keeps the current session valid.
+export async function changePassword(nextPassword) {
+  const { error } = await supabase.auth.updateUser({ password: nextPassword });
+  if (error) throw error;
+}
+
 export function getRole() {
   try {
     return sessionStorage.getItem('pp-role') || 'owner';
