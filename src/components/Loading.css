@@ -1,35 +1,62 @@
-/* Loading placeholders shared by every list page. */
+/* Loading placeholders shared by every list page.
+   Quiet by design: soft shapes with a slow sweep, so it reads as "working"
+   rather than as broken layout. */
 
 .ld {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+  padding: 4px 0 8px;
 }
 
-.ld-label {
+/* ── Header: brand mark + label + bouncing dots ── */
+.ld-head {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.ld-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ld-breathe 1.9s ease-in-out infinite;
+}
+
+.ld-text {
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
 }
 
-.ld-spinner {
-  width: 14px;
-  height: 14px;
+.ld-dots {
+  display: inline-flex;
+  gap: 3px;
+  padding-bottom: 2px;
+}
+.ld-dots i {
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
-  border: 2px solid var(--border);
-  border-top-color: var(--accent);
-  animation: ld-spin 0.7s linear infinite;
+  background: var(--accent);
+  opacity: 0.35;
+  animation: ld-dot 1.2s ease-in-out infinite;
+}
+.ld-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.ld-dots i:nth-child(3) {
+  animation-delay: 0.3s;
 }
 
-@keyframes ld-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
+/* ── Placeholder shapes ── */
 .ld-grid {
   display: grid;
   gap: 16px;
@@ -40,7 +67,7 @@
 }
 
 .ld-blocks {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 }
 
 .ld-rows {
@@ -48,33 +75,150 @@
   gap: 8px;
 }
 
-.ld-block {
-  border-radius: var(--radius-md);
-  background: linear-gradient(90deg, var(--bg) 0%, var(--surface-warm) 45%, var(--bg) 90%);
-  background-size: 240% 100%;
-  animation: ld-shimmer 1.4s ease-in-out infinite;
+.ld-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
   border: 1px solid var(--border-soft);
-  height: 250px;
+  border-radius: var(--radius-md);
+  animation: ld-in 0.45s ease backwards;
 }
 
-.ld-rows .ld-block {
-  height: 54px;
+.ld-item-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+/* Media area of a card placeholder */
+.ld-media {
+  display: block;
+  height: 150px;
+  background: linear-gradient(135deg, #eef1f5 0%, #e2e7ee 100%);
+  position: relative;
+  overflow: hidden;
+}
+.ld-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+}
+
+/* Text lines */
+.ld-line {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: #e2e7ee;
+  position: relative;
+  overflow: hidden;
+}
+.ld-w75 {
+  width: 75%;
+}
+.ld-w60 {
+  width: 60%;
+}
+.ld-w45 {
+  width: 45%;
+}
+.ld-w35 {
+  width: 35%;
+}
+.ld-w30 {
+  width: 30%;
+}
+.ld-w12 {
+  width: 42px;
+}
+
+.ld-avatar {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e2e7ee;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.ld-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* One slow highlight sweeping across every shape, offset per column so the
+   surface does not pulse in unison. */
+.ld-media::after,
+.ld-line::after,
+.ld-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: ld-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes ld-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ld-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+}
+
+@keyframes ld-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes ld-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-block {
+  .ld-item {
     animation: none;
   }
-  .ld-spinner {
-    animation-duration: 2s;
+  .ld-mark,
+  .ld-dots i {
+    animation: none;
   }
-}
-
-@keyframes ld-shimmer {
-  0% {
-    background-position: 120% 0;
-  }
-  100% {
-    background-position: -120% 0;
+  .ld-media::after,
+  .ld-line::after,
+  .ld-avatar::after {
+    animation: none;
+    opacity: 0;
   }
 }
