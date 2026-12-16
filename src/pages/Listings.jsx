@@ -636,7 +636,7 @@ export default function Listings() {
           </button>
         </div>
         <div className="ls-results">
-          <strong>{items.length}</strong>
+          <strong>{loading && !stats ? '—' : items.length}</strong>
           <span>{t('ls_results_count')}</span>
         </div>
       </div>
