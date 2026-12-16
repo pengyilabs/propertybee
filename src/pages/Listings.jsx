@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../lib/i18n.jsx';
+import Loading from '../components/Loading.jsx';
 import {
   subscribe,
   listListings,
@@ -163,6 +164,7 @@ export default function Listings() {
   const myAgentId = getAgentId();
 
   const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState(null);
   const [chip, setChip] = useState('all');
   const [view, setView] = useState('grid');
@@ -202,11 +204,13 @@ export default function Listings() {
     // Agents see only their assigned listings. Stats stay company-wide
     // (getStats has no agent scope; acceptable for the demo).
     if (isAgent) filter.agentId = myAgentId;
+    setLoading(true);
     const [list, s, blds] = await Promise.all([listListings(filter), getStats(), listBuildings()]);
     if (req !== reqRef.current) return;
     setItems(list);
     setStats(s);
     setBuildings(blds);
+    setLoading(false);
   }, [chip, q]);
 
   useEffect(() => {
@@ -637,7 +641,9 @@ export default function Listings() {
         </div>
       </div>
 
-      {items.length === 0 ? (
+      {loading && !stats ? (
+        <Loading variant={view === 'table' ? 'rows' : 'cards'} label={t('ls_loading')} count={view === 'table' ? 8 : 8} />
+      ) : items.length === 0 ? (
         <section className="ls-empty">
           <div className="ls-empty-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">

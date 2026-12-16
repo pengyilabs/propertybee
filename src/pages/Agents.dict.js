@@ -1,5 +1,6 @@
 export default {
   zh: {
+    ag_loading: '正在加载经纪人…',
     ag_page_title: '经纪人管理 — 房蜂 · Property Bee',
     ag_eyebrow: '团队',
     ag_heading: '经纪人管理',
@@ -25,6 +26,7 @@ export default {
     ag_delete_cancel: '保留'
   },
   en: {
+    ag_loading: 'Loading agents…',
     ag_page_title: 'Agents — Property Bee',
     ag_eyebrow: 'Team',
     ag_heading: 'Agents',
@@ -50,6 +52,7 @@ export default {
     ag_delete_cancel: 'Keep'
   },
   fr: {
+    ag_loading: 'Chargement des agents…',
     ag_page_title: 'Agents — Property Bee',
     ag_eyebrow: 'Équipe',
     ag_heading: 'Agents',
@@ -75,6 +78,7 @@ export default {
     ag_delete_cancel: 'Conserver'
   },
   es: {
+    ag_loading: 'Cargando agentes…',
     ag_page_title: 'Agentes — Property Bee',
     ag_eyebrow: 'Equipo',
     ag_heading: 'Agentes',

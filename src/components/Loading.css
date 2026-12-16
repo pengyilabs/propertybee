@@ -1,0 +1,80 @@
+/* Loading placeholders shared by every list page. */
+
+.ld {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ld-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ld-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: ld-spin 0.7s linear infinite;
+}
+
+@keyframes ld-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ld-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.ld-cards {
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+}
+
+.ld-blocks {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.ld-rows {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.ld-block {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--bg) 0%, var(--surface-warm) 45%, var(--bg) 90%);
+  background-size: 240% 100%;
+  animation: ld-shimmer 1.4s ease-in-out infinite;
+  border: 1px solid var(--border-soft);
+  height: 250px;
+}
+
+.ld-rows .ld-block {
+  height: 54px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-block {
+    animation: none;
+  }
+  .ld-spinner {
+    animation-duration: 2s;
+  }
+}
+
+@keyframes ld-shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}

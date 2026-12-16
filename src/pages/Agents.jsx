@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLang } from '../lib/i18n.jsx';
 import { subscribe, listAgents, createAgent, updateAgent, deleteAgent } from '../lib/store.js';
+import Loading from '../components/Loading.jsx';
 import './Agents.css';
 
 const EMPTY_FORM = { name: '', phone: '', email: '' };
@@ -9,13 +10,16 @@ export default function Agents() {
   const { t } = useLang();
 
   const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const refresh = useCallback(async () => {
+    setLoading(true);
     setItems(await listAgents());
+    setLoading(false);
   }, []);
 
   useEffect(() => { refresh(); }, [refresh]);
@@ -84,6 +88,8 @@ export default function Agents() {
         </div>
         <p className="ag-subheading">{t('ag_subheading')}</p>
       </header>
+
+      {loading && items.length === 0 ? <Loading label={t('ag_loading')} count={4} /> : null}
 
       <section className="ag-grid">
         {items.map((item) => (

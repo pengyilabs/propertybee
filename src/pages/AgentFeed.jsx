@@ -16,6 +16,7 @@ import {
   listDestinations,
 } from '../lib/store.js';
 import { generateDrafts, generatePostText, MAX_POSTS_PER_LISTING } from '../lib/generate.js';
+import Loading from '../components/Loading.jsx';
 import { getRole, getAgentId } from '../lib/session.js';
 import './AgentFeed.css';
 
@@ -304,6 +305,7 @@ export default function AgentFeed() {
 
   const [listings, setListings] = useState([]);
   const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [agents, setAgents] = useState([]);
   const [cursor, setCursor] = useState(() => {
     const d = new Date();
@@ -363,6 +365,7 @@ export default function AgentFeed() {
           } else {
             setPosts(ps);
           }
+          setLoading(false);
         }
       );
     };
@@ -1215,7 +1218,9 @@ export default function AgentFeed() {
       </header>
 
       <div className="af-feed">
-        {posts.length === 0 && (
+        {loading && posts.length === 0 ? <Loading variant="blocks" label={t('af_loading')} count={4} /> : null}
+
+        {!loading && posts.length === 0 && (
           <div className="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <rect x="3" y="3" width="18" height="18" rx="2" />

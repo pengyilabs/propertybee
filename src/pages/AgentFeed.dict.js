@@ -1,5 +1,6 @@
 export default {
   zh: {
+    af_loading: '正在加载动态…',
     af_page_title: '房蜂 · 移动端',
     af_eyebrow: '内容营销',
     af_heading: '帖子',
@@ -156,6 +157,7 @@ export default {
     af_ai_saved: 'AI 设置已保存',
   },
   en: {
+    af_loading: 'Loading posts…',
     af_page_title: 'Property Bee · Mobile Feed',
     af_eyebrow: 'Social content',
     af_heading: 'Posts',
@@ -312,6 +314,7 @@ export default {
     af_ai_saved: 'AI settings saved',
   },
   fr: {
+    af_loading: 'Chargement des publications…',
     af_page_title: 'Property Bee · Fil mobile',
     af_eyebrow: 'Contenu social',
     af_heading: 'Publications',
@@ -469,6 +472,7 @@ export default {
     af_ai_saved: 'Paramètres IA enregistrés',
   },
   es: {
+    af_loading: 'Cargando publicaciones…',
     af_page_title: 'Property Bee · Feed móvil',
     af_eyebrow: 'Contenido social',
     af_heading: 'Publicaciones',
