@@ -189,6 +189,23 @@ export async function uploadVideo(file) {
   return uploadBlob(file, mime, 'drafts');
 }
 
+// -------------------------------------------------------------- companies ---
+
+export async function getCompany() {
+  const ctx = await getContext();
+  if (!ctx) return null;
+  const { data, error } = await supabase
+    .from('companies')
+    .select('id, name, name_zh, logo_url, phone, wechat, city, country, currency')
+    .eq('id', ctx.companyId)
+    .maybeSingle();
+  if (error) {
+    console.error('companies', error);
+    return null;
+  }
+  return data;
+}
+
 // -------------------------------------------------------------- listings ---
 
 function rowToListing(row) {

@@ -44,6 +44,13 @@ export default function TopBar() {
         </nav>
         <div className="tb-top-actions">
           <LanguageSwitcher />
+          <Link to="/account" className="tb-btn-logout">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21v-1a7 7 0 0 1 14 0v1" />
+            </svg>
+            <span>{t('ac_nav')}</span>
+          </Link>
           <button type="button" className="tb-btn-logout" onClick={handleLogout}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />

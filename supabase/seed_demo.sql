@@ -3,7 +3,7 @@
 -- so the demo looks complete before anyone uploads real media.
 
 insert into public.companies (id, name, name_zh, slug, phone, wechat, city, country, currency)
-values ('c-propertybee', 'Property Bee', '房蜂', 'property-bee', '+86 138 0000 0000', 'propertybee', 'San José', 'CR', 'USD')
+values ('c-propertybee', 'MOYA Real Estate', null, 'moya-real-estate', '+86 138 0000 0000', 'moya', 'San José', 'CR', 'USD')
 on conflict (id) do nothing;
 
 insert into public.team_members (id, company_id, user_id, display_name, phone, email, role)

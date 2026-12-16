@@ -5,6 +5,7 @@ import AgentFeed from './pages/AgentFeed.jsx';
 import Listings from './pages/Listings.jsx';
 import Buildings from './pages/Buildings.jsx';
 import Agents from './pages/Agents.jsx';
+import Account from './pages/Account.jsx';
 import { bootstrapSession, getRole } from './lib/session.js';
 import { supabase } from './lib/supabase.js';
 
@@ -87,6 +88,14 @@ export default function App() {
         }
       />
       <Route path="/dashboard" element={<Navigate to="/" replace />} />
+      <Route
+        path="/account"
+        element={
+          <RequireAuth status={status}>
+            <Account />
+          </RequireAuth>
+        }
+      />
       <Route
         path="/feed"
         element={
