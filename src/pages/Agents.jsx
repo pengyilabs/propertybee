@@ -78,7 +78,6 @@ export default function Agents() {
       <header className="ag-header">
         <div className="ag-header-bar">
           <div className="ag-header-left">
-            <span className="ag-eyebrow">{t('ag_eyebrow')}</span>
             <h1 className="ag-title">{t('ag_heading')}</h1>
           </div>
           <button type="button" className="ag-btn ag-btn-accent" onClick={openAdd}>
@@ -86,7 +85,6 @@ export default function Agents() {
             <span>{t('ag_add_agent')}</span>
           </button>
         </div>
-        <p className="ag-subheading">{t('ag_subheading')}</p>
       </header>
 
       {loading && items.length === 0 ? <Loading label={t('ag_loading')} count={4} /> : null}

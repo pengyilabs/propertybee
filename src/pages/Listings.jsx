@@ -558,7 +558,6 @@ export default function Listings() {
       <header className="ls-header">
         <div className="ls-header-bar">
           <div className="ls-header-left">
-            <span className="ls-eyebrow">{t('ls_eyebrow')}</span>
             <h1 className="ls-title">{t('ls_heading')}</h1>
           </div>
           {!isAgent ? (

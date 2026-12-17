@@ -1170,7 +1170,6 @@ export default function AgentFeed() {
       <header className="af-header">
         <div className="af-header-bar">
           <div className="af-header-left">
-            <span className="af-eyebrow">{t('af_eyebrow')}</span>
             <h1 className="af-title">{t('af_heading')}</h1>
           </div>
           <div className="af-view-toggle" role="group" aria-label={t('af_view_toggle_label')}>

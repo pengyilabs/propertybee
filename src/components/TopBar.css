@@ -80,10 +80,14 @@
   color: var(--fg);
   background: var(--surface-warm);
 }
+/* Neutral selected state: the accent stays reserved for the primary action
+   button in the page header. */
 .tb-tab-active,
 .tb-tab-active:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--fg);
+  font-weight: 700;
+  background: #e7eaee;
+  box-shadow: inset 0 0 0 1px rgba(16, 24, 40, 0.04);
 }
 
 /* ── Profile control ── */

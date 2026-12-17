@@ -158,7 +158,6 @@ export default function Buildings() {
       <header className="bg-header">
         <div className="bg-header-bar">
           <div className="bg-header-left">
-            <span className="bg-eyebrow">{t('bg_eyebrow')}</span>
             <h1 className="bg-title">{t('bg_heading')}</h1>
           </div>
           {!isAgent ? (
@@ -171,7 +170,6 @@ export default function Buildings() {
             </button>
           ) : null}
         </div>
-        <p className="bg-subheading">{t('bg_subheading')}</p>
       </header>
 
       {loading && items.length === 0 ? (
