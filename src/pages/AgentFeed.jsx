@@ -231,21 +231,43 @@ function PostCard({ post, authorName, t, liked, onToggleLike, onDelete, onOpen, 
   );
 }
 
+// Calendar tile: thumbnail, one line of title, platform dot, agent, status dot.
+// Sized so a day cell fits several posts without growing the month grid.
 function PostTile({ post, agentName, t, onOpen }) {
+  const cover = (post.images && post.images[0]) || null;
+  const platform = (post.platforms || [])[0];
+  const status = post.status || 'draft';
   return (
-    <button type="button" className="af-tile" onClick={onOpen}>
-      <div className="af-tile-text">{post.text}</div>
-      <div className="af-tile-chips">
-        {(post.platforms || []).map((p) => (
-          <PlatformTag key={p} platform={p} t={t} />
-        ))}
-      </div>
-      <div className="af-tile-foot">
-        <span className="af-tile-agent">{agentName}</span>
-        <EngineBadge post={post} t={t} />
-        <StatusBadge status={post.status} t={t} />
-      </div>
+    <button
+      type="button"
+      className={'af-tile af-tile-' + status}
+      onClick={onOpen}
+      title={(post.title || post.text || '') + (agentName ? ' · ' + agentName : '')}
+    >
+      <span className="af-tile-thumb">
+        {cover ? <img src={cover} alt="" loading="lazy" /> : null}
+      </span>
+      <span className="af-tile-main">
+        <span className="af-tile-title">{post.title || post.text || t('af_edit_post')}</span>
+        <span className="af-tile-meta">
+          {platform ? <PlatformDot platform={platform} /> : null}
+          <span className="af-tile-agent">{agentName}</span>
+          <span className={'af-tile-dot af-tile-dot-' + status} aria-label={t(statusLabelKey(status))} />
+        </span>
+      </span>
     </button>
+  );
+}
+
+// Brand-coloured chip with the platform glyph, replacing the text tag so the
+// tile can stay one line tall.
+function PlatformDot({ platform }) {
+  const p = PLATFORMS.find((x) => x.id === platform);
+  if (!p) return null;
+  return (
+    <span className="af-pdot" style={{ background: p.color }} aria-hidden="true">
+      {p.icon}
+    </span>
   );
 }
 
@@ -333,7 +355,7 @@ export default function AgentFeed() {
   const [picker, setPicker] = useState({ listing: [], building: [] });
   const [view, setView] = useState(() => {
     try {
-      return localStorage.getItem('pp-feed-view') === 'calendar' ? 'calendar' : 'feed';
+      return localStorage.getItem('pp-feed-view') === 'feed' ? 'feed' : 'calendar';
     } catch (e) {
       return 'feed';
     }
