@@ -24,6 +24,8 @@ const DEFAULT_IMAGE = '/images/listings/condo1.jpg';
 
 const PROPERTY_TYPES = ['apartment', 'house', 'townhouse', 'loft', 'lot', 'commercial'];
 const STATUSES = ['active', 'pending', 'sold', 'rented', 'other_agent'];
+// A property can be listed for sale and for rent at the same time.
+const DEAL_TYPES = ['sale', 'rent', 'both'];
 const PARKING_TYPES = ['none', 'covered', 'private', 'available'];
 const FURNISHED_LEVELS = ['none', 'appliances', 'semi', 'full'];
 const CURRENCIES = ['CNY', 'USD', 'EUR', 'CAD'];
@@ -94,6 +96,160 @@ function SegField({ label, options, value, onChange, getLabel, small }) {
   );
 }
 
+// Icon set for the compact card pickers (pets, parking, furnishing).
+const PET_ICONS = {
+  yes: (
+    <>
+      <circle cx="7" cy="9" r="1.6" />
+      <circle cx="11" cy="6.6" r="1.6" />
+      <circle cx="15" cy="9" r="1.6" />
+      <path d="M12 12.2c-2.2 0-4 1.7-4 3.5 0 1.3 1.1 2.2 2.4 2.2.8 0 1.2-.4 1.6-.4s.8.4 1.6.4c1.3 0 2.4-.9 2.4-2.2 0-1.8-1.8-3.5-4-3.5z" />
+    </>
+  ),
+  no: (
+    <>
+      <path d="M12 12.2c-2.2 0-4 1.7-4 3.5 0 1.3 1.1 2.2 2.4 2.2.8 0 1.2-.4 1.6-.4s.8.4 1.6.4c1.3 0 2.4-.9 2.4-2.2 0-1.8-1.8-3.5-4-3.5z" />
+      <circle cx="7" cy="9" r="1.6" />
+      <circle cx="15" cy="9" r="1.6" />
+      <line x1="4" y1="4" x2="20" y2="20" />
+    </>
+  ),
+  restricted: (
+    <>
+      <path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <circle cx="12" cy="15.6" r=".6" fill="currentColor" />
+    </>
+  ),
+};
+
+const PARKING_ICONS = {
+  none: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </>
+  ),
+  covered: (
+    <>
+      <path d="M3 20V9.5L12 3l9 6.5V20" />
+      <path d="M7 20v-6.5h10V20" />
+    </>
+  ),
+  private: (
+    <>
+      <path d="M5 16h14" />
+      <path d="M6.5 16l1.6-5.2h7.8L17.5 16" />
+      <circle cx="8.5" cy="18" r="1.1" />
+      <circle cx="15.5" cy="18" r="1.1" />
+    </>
+  ),
+  available: (
+    <>
+      <rect x="4" y="3" width="16" height="18" rx="2.5" />
+      <path d="M9.5 17V7.5h3a3 3 0 0 1 0 6h-3" />
+    </>
+  ),
+};
+
+const FURN_ICONS = {
+  none: (
+    <>
+      <rect x="3.5" y="4" width="17" height="16" rx="2" />
+      <line x1="3.5" y1="10" x2="20.5" y2="10" />
+    </>
+  ),
+  appliances: (
+    <>
+      <rect x="4.5" y="3" width="15" height="18" rx="2.5" />
+      <circle cx="12" cy="13.5" r="4" />
+      <line x1="7.5" y1="6.5" x2="9.5" y2="6.5" />
+    </>
+  ),
+  semi: (
+    <>
+      <path d="M4 12.5V9.5A2.5 2.5 0 0 1 6.5 7h11A2.5 2.5 0 0 1 20 9.5v3" />
+      <path d="M3 13.5a2 2 0 0 1 2 2V18h14v-2.5a2 2 0 0 1 2-2" />
+      <path d="M7 18v2M17 18v2" />
+    </>
+  ),
+  full: (
+    <>
+      <path d="M3 19V8" />
+      <path d="M3 13h18v6" />
+      <path d="M7.5 13V9.5h4.5V13" />
+    </>
+  ),
+};
+
+// Card-shaped single choice with an icon, the same visual language as the
+// property type picker. `small` is for the density of the details section.
+function CardPicker({ label, options, value, onChange, getLabel, getIcon, small }) {
+  return (
+    <div className="ls-field ls-field-full">
+      <span className="ls-label">{label}</span>
+      <div
+        className={'ls-ptype-grid' + (small ? ' ls-ptype-grid-sm' : '')}
+        role="group"
+        aria-label={label}
+      >
+        {options.map((opt) => (
+          <button
+            key={opt}
+            type="button"
+            className={'ls-ptype-btn' + (small ? ' ls-ptype-btn-sm' : '') + (value === opt ? ' ls-ptype-on' : '')}
+            aria-pressed={value === opt}
+            onClick={() => onChange(opt)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {getIcon(opt)}
+            </svg>
+            <span>{getLabel(opt)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Numeric field with minus/plus buttons; typing still works for odd values.
+function Stepper({ label, value, onChange, min = 0, max = 20 }) {
+  const n = Number(value) || 0;
+  const clamp = (v) => String(Math.min(max, Math.max(min, v)));
+  return (
+    <div className="ls-field">
+      <span className="ls-label">{label}</span>
+      <div className="ls-step">
+        <button
+          type="button"
+          className="ls-step-btn"
+          aria-label={'-'}
+          onClick={() => onChange(clamp(n - 1))}
+          disabled={n <= min}
+        >
+          −
+        </button>
+        <input
+          className="ls-step-value"
+          value={value}
+          inputMode="numeric"
+          onChange={(e) => onChange(e.target.value.replace(/[^0-9]/g, ''))}
+          onBlur={() => onChange(clamp(Number(value) || 0))}
+        />
+        <button
+          type="button"
+          className="ls-step-btn"
+          aria-label={'+'}
+          onClick={() => onChange(clamp(n + 1))}
+          disabled={n >= max}
+        >
+          +
+        </button>
+      </div>
+    </div>
+  );
+}
+
 const EMPTY_FORM = {
   title: '',
   type: 'sale',
@@ -104,8 +260,8 @@ const EMPTY_FORM = {
   propertyType: 'apartment',
   unitNumber: '',
   buildingId: '',
-  beds: '',
-  baths: '',
+  beds: '0',
+  baths: '0',
   area: '',
   parkingCount: '0',
   parkingType: 'none',
@@ -676,7 +832,14 @@ export default function Listings() {
                 <img className="ls-card-img" src={item.cover} alt={item.title} loading="lazy" />
                 <div className="ls-card-badges">
                   <span className={'ls-badge ls-badge-' + item.status}>{t('ls_status_' + item.status)}</span>
-                  <span className={'ls-badge ls-badge-' + item.type}>{t('ls_type_' + item.type)}</span>
+                  {item.type === 'both' ? (
+                    <>
+                      <span className="ls-badge ls-badge-sale">{t('ls_type_sale')}</span>
+                      <span className="ls-badge ls-badge-rent">{t('ls_type_rent')}</span>
+                    </>
+                  ) : (
+                    <span className={'ls-badge ls-badge-' + item.type}>{t('ls_type_' + item.type)}</span>
+                  )}
                   {item.isOwnerProperty && !isAgent ? (
                     <span className="ls-badge ls-badge-own">{t('ls_badge_own')}</span>
                   ) : null}
@@ -973,7 +1136,7 @@ export default function Listings() {
 
                 <SegField
                   label={t('ls_field_type')}
-                  options={['sale', 'rent']}
+                  options={DEAL_TYPES}
                   value={form.type}
                   onChange={(v) => setField('type', v)}
                   getLabel={(v) => t('ls_type_' + v)}
@@ -987,40 +1150,48 @@ export default function Listings() {
                   getLabel={(v) => t('ls_status_' + v)}
                 />
 
-                <div className="ls-form-row">
-                  <div className="ls-field">
-                    <label className="ls-label" htmlFor="ls-f-price">
-                      {t('ls_field_price')}
-                      <span className="ls-req">*</span>
-                    </label>
+                <div className="ls-field ls-field-full">
+                  <label className="ls-label" htmlFor="ls-f-price">
+                    {t('ls_field_price')}
+                    <span className="ls-req">*</span>
+                  </label>
+                  <div className={'ls-money' + (errors.price ? ' ls-money-invalid' : '')}>
                     <input
                       id="ls-f-price"
-                      className={'ls-input' + (errors.price ? ' ls-input-invalid' : '')}
+                      className="ls-money-input"
                       value={form.price}
                       onChange={(e) => setField('price', e.target.value)}
                       placeholder={t('ls_field_price_ph')}
                       inputMode="numeric"
                     />
-                    {errors.price ? <p className="ls-error">{errors.price}</p> : null}
-                  </div>
-                  <div className="ls-field">
-                    <span className="ls-label">{t('ls_field_currency')}</span>
-                    <div className="ls-seg ls-seg-sm" role="group" aria-label={t('ls_field_currency')}>
+                    <select
+                      className="ls-money-cur"
+                      aria-label={t('ls_field_currency')}
+                      value={form.currency}
+                      onChange={(e) => setField('currency', e.target.value)}
+                    >
                       {CURRENCIES.map((c) => (
-                        <button
-                          key={c}
-                          type="button"
-                          className={'ls-seg-btn' + (form.currency === c ? ' ls-seg-on' : '')}
-                          aria-pressed={form.currency === c}
-                          onClick={() => setField('currency', c)}
-                        >
+                        <option key={c} value={c}>
                           {c}
-                        </button>
+                        </option>
                       ))}
-                    </div>
+                    </select>
                   </div>
+                  {errors.price ? <p className="ls-error">{errors.price}</p> : null}
                 </div>
 
+                <CardPicker
+                  label={t('ls_field_property_type')}
+                  options={PROPERTY_TYPES}
+                  value={form.propertyType}
+                  onChange={(v) => setField('propertyType', v)}
+                  getLabel={(v) => t('ls_ptype_' + v)}
+                  getIcon={(v) => PTYPE_ICONS[v]}
+                />
+              </fieldset>
+
+              <fieldset className="ls-form-section">
+                <legend className="ls-form-section-title">{t('ls_section_location')}</legend>
                 <div className="ls-field ls-field-full">
                   <label className="ls-label" htmlFor="ls-f-location">
                     {t('ls_field_location')}
@@ -1034,26 +1205,6 @@ export default function Listings() {
                     placeholder={t('ls_field_location_ph')}
                   />
                   {errors.location ? <p className="ls-error">{errors.location}</p> : null}
-                </div>
-
-                <div className="ls-field ls-field-full">
-                  <span className="ls-label">{t('ls_field_property_type')}</span>
-                  <div className="ls-ptype-grid" role="group" aria-label={t('ls_field_property_type')}>
-                    {PROPERTY_TYPES.map((p) => (
-                      <button
-                        key={p}
-                        type="button"
-                        className={'ls-ptype-btn' + (form.propertyType === p ? ' ls-ptype-on' : '')}
-                        aria-pressed={form.propertyType === p}
-                        onClick={() => setField('propertyType', p)}
-                      >
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          {PTYPE_ICONS[p]}
-                        </svg>
-                        <span>{t('ls_ptype_' + p)}</span>
-                      </button>
-                    ))}
-                  </div>
                 </div>
 
                 <div className="ls-form-row">
@@ -1093,100 +1244,68 @@ export default function Listings() {
               <fieldset className="ls-form-section">
                 <legend className="ls-form-section-title">{t('ls_section_details')}</legend>
                 <div className="ls-form-row ls-form-row-thirds">
-                  <div className="ls-field">
-                    <label className="ls-label" htmlFor="ls-f-beds">
-                      {t('ls_field_beds')}
-                    </label>
-                    <input
-                      id="ls-f-beds"
-                      className="ls-input ls-input-sm"
-                      value={form.beds}
-                      onChange={(e) => setField('beds', e.target.value)}
-                      inputMode="numeric"
-                    />
-                  </div>
-                  <div className="ls-field">
-                    <label className="ls-label" htmlFor="ls-f-baths">
-                      {t('ls_field_baths')}
-                    </label>
-                    <input
-                      id="ls-f-baths"
-                      className="ls-input ls-input-sm"
-                      value={form.baths}
-                      onChange={(e) => setField('baths', e.target.value)}
-                      inputMode="numeric"
-                    />
-                  </div>
-                  <div className="ls-field">
-                    <label className="ls-label" htmlFor="ls-f-area">
-                      {t('ls_field_area')}
-                    </label>
-                    <input
-                      id="ls-f-area"
-                      className="ls-input ls-input-sm"
-                      value={form.area}
-                      onChange={(e) => setField('area', e.target.value)}
-                      inputMode="numeric"
-                    />
-                  </div>
+                  <Stepper
+                    label={t('ls_field_beds')}
+                    value={form.beds}
+                    onChange={(v) => setField('beds', v)}
+                    max={20}
+                  />
+                  <Stepper
+                    label={t('ls_field_baths')}
+                    value={form.baths}
+                    onChange={(v) => setField('baths', v)}
+                    max={20}
+                  />
+                  <Stepper
+                    label={t('ls_field_parking_count')}
+                    value={form.parkingCount}
+                    onChange={(v) => setField('parkingCount', v)}
+                    max={20}
+                  />
                 </div>
 
-                <div className="ls-form-row">
-                  <div className="ls-field">
-                    <label className="ls-label" htmlFor="ls-f-parking-count">
-                      {t('ls_field_parking_count')}
-                    </label>
-                    <input
-                      id="ls-f-parking-count"
-                      className="ls-input ls-input-sm"
-                      value={form.parkingCount}
-                      onChange={(e) => setField('parkingCount', e.target.value)}
-                      inputMode="numeric"
-                    />
-                  </div>
-                  <div className="ls-field ls-field-grow">
-                    <span className="ls-label">{t('ls_field_parking')}</span>
-                    <div className="ls-seg" role="group" aria-label={t('ls_field_parking')}>
-                      {PARKING_TYPES.map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          className={'ls-seg-btn' + (form.parkingType === p ? ' ls-seg-on' : '')}
-                          aria-pressed={form.parkingType === p}
-                          onClick={() => setField('parkingType', p)}
-                        >
-                          {t('ls_parking_' + p)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                <div className="ls-field ls-field-full">
+                  <label className="ls-label" htmlFor="ls-f-area">
+                    {t('ls_field_area')}
+                  </label>
+                  <input
+                    id="ls-f-area"
+                    className="ls-input ls-input-sm"
+                    value={form.area}
+                    onChange={(e) => setField('area', e.target.value)}
+                    inputMode="numeric"
+                  />
                 </div>
 
-                <SegField
+                <CardPicker
+                  label={t('ls_field_parking')}
+                  options={PARKING_TYPES}
+                  value={form.parkingType}
+                  onChange={(v) => setField('parkingType', v)}
+                  getLabel={(v) => t('ls_parking_' + v)}
+                  getIcon={(v) => PARKING_ICONS[v]}
+                  small
+                />
+
+                <CardPicker
                   label={t('ls_field_furnished')}
                   options={FURNISHED_LEVELS}
                   value={form.furnishedLevel}
                   onChange={(v) => setField('furnishedLevel', v)}
                   getLabel={(v) => t('ls_furn_' + v)}
+                  getIcon={(v) => FURN_ICONS[v]}
+                  small
                 />
 
-                <div className="ls-field">
-                  <label className="ls-label" htmlFor="ls-f-pets">
-                    {t('ls_field_pets')}
-                  </label>
-                  <select
-                    id="ls-f-pets"
-                    className="ls-input ls-input-sm"
-                    value={form.petPolicy}
-                    onChange={(e) => setField('petPolicy', e.target.value)}
-                  >
-                    {PET_POLICIES.map((p) => (
-                      <option key={p} value={p}>
-                        {t('ls_pets_' + p)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <CardPicker
+                  label={t('ls_field_pets')}
+                  options={PET_POLICIES}
+                  value={form.petPolicy}
+                  onChange={(v) => setField('petPolicy', v)}
+                  getLabel={(v) => t('ls_pets_' + v)}
+                  getIcon={(v) => PET_ICONS[v]}
+                  small
+                />
               </fieldset>
 
               <fieldset className="ls-form-section">
