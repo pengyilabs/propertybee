@@ -25,7 +25,11 @@ export default function TopBar() {
     { to: '/feed', key: 'ls_nav_posts' },
   ];
 
-  const isActive = (to) => pathname === to || pathname.startsWith(to + '/');
+  // "/" also renders the listings page, so it has to light up the same tab.
+  const isActive = (to) => {
+    if (to === '/listings') return pathname === '/' || pathname.startsWith('/listings');
+    return pathname === to || pathname.startsWith(to + '/');
+  };
 
   useEffect(() => {
     let alive = true;
@@ -86,25 +90,28 @@ export default function TopBar() {
         <div className="tb-right" ref={boxRef}>
           <button
             type="button"
-            className={'tb-avatar' + (open ? ' tb-avatar-open' : '')}
+            className={'tb-profile' + (open ? ' tb-profile-open' : '')}
             aria-haspopup="menu"
             aria-expanded={open}
-            aria-label={t('ac_nav')}
             onClick={() => setOpen((v) => !v)}
           >
-            {initial}
+            <span className="tb-avatar">{initial}</span>
+            <span className="tb-profile-name">{memberName || t('ac_nav')}</span>
+            <svg className="tb-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
 
           {open ? (
             <div className="tb-menu" role="menu">
               <div className="tb-menu-head">
-                <span className="tb-menu-avatar">{initial}</span>
+                <span className="tb-avatar tb-avatar-lg">{initial}</span>
                 <span className="tb-menu-id">
                   <span className="tb-menu-name">{memberName || t('ac_nav')}</span>
                   <span className="tb-menu-mail">{email}</span>
-                  <span className="tb-menu-role">{isAgent ? t('ac_role_agent') : t('ac_role_owner')}</span>
                 </span>
               </div>
+              <span className="tb-menu-role">{isAgent ? t('ac_role_agent') : t('ac_role_owner')}</span>
 
               <Link to="/account" className="tb-menu-item" role="menuitem" onClick={() => setOpen(false)}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -115,7 +122,14 @@ export default function TopBar() {
               </Link>
 
               <div className="tb-menu-lang">
-                <span className="tb-menu-lang-label">{t('tb_language')}</span>
+                <span className="tb-menu-lang-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18" />
+                    <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z" />
+                  </svg>
+                  {t('tb_language')}
+                </span>
                 <LanguageSwitcher />
               </div>
 

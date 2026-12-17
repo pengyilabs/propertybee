@@ -1,4 +1,4 @@
-/* Full-width top bar: brand, section tabs, profile menu at the right. */
+/* Full-width top bar: brand, pill tabs and a profile control on the right. */
 
 .tb {
   position: sticky;
@@ -11,9 +11,9 @@
 .tb-inner {
   display: flex;
   align-items: center;
-  gap: 28px;
-  height: 58px;
-  padding: 0 24px;
+  gap: 26px;
+  height: 66px;
+  padding: 0 28px;
 }
 
 /* ── Brand ── */
@@ -24,12 +24,12 @@
   flex-shrink: 0;
 }
 .tb-logo {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   background: var(--accent);
   color: #fff;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -41,23 +41,22 @@
   line-height: 1.15;
 }
 .tb-brand-name {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .tb-brand-sub {
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: var(--meta);
 }
 
-/* ── Tabs ── */
+/* ── Pill tabs ── */
 .tb-nav {
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 100%;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
@@ -67,78 +66,114 @@
 }
 
 .tb-tab {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: 100%;
-  padding: 0 12px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
   font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
-  transition: color var(--motion);
+  transition:
+    color var(--motion),
+    background var(--motion);
 }
 .tb-tab:hover {
   color: var(--fg);
+  background: var(--surface-warm);
 }
-.tb-tab::after {
-  content: '';
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: transparent;
-  transition: background var(--motion);
-}
-.tb-tab-active {
-  color: var(--fg);
-}
-.tb-tab-active::after {
-  background: var(--accent);
+.tb-tab-active,
+.tb-tab-active:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
-/* ── Profile ── */
+/* ── Profile control ── */
 .tb-right {
   position: relative;
   margin-left: auto;
   flex-shrink: 0;
 }
 
-.tb-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+.tb-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px 5px 5px;
   border: 1px solid var(--border);
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
   font-family: var(--font);
-  font-size: 13px;
-  font-weight: 700;
   cursor: pointer;
   transition:
     border-color var(--motion),
-    box-shadow var(--motion);
+    box-shadow var(--motion),
+    background var(--motion);
 }
-.tb-avatar:hover {
-  border-color: var(--accent);
+.tb-profile:hover {
+  border-color: var(--border-strong, #cfcfcf);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
 }
-.tb-avatar-open {
+.tb-profile-open {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+.tb-avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tb-avatar-lg {
+  width: 38px;
+  height: 38px;
+  font-size: 14px;
+}
+
+.tb-profile-name {
+  max-width: 148px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.tb-chevron {
+  width: 14px;
+  height: 14px;
+  stroke: var(--meta);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--motion);
+}
+.tb-profile-open .tb-chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown ── */
 .tb-menu {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: 268px;
+  width: 272px;
   padding: 8px;
   background: var(--bg);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+  box-shadow:
+    0 0 0 1px rgba(16, 24, 40, 0.02),
+    0 8px 16px -6px rgba(16, 24, 40, 0.12),
+    0 20px 32px -12px rgba(16, 24, 40, 0.14);
   animation: tb-menu-in 0.14s ease;
 }
 
@@ -155,24 +190,9 @@
 
 .tb-menu-head {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 10px 12px;
-  border-bottom: 1px solid var(--border-soft);
-  margin-bottom: 6px;
-}
-.tb-menu-avatar {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
+  gap: 11px;
+  padding: 8px 10px 4px;
 }
 .tb-menu-id {
   display: flex;
@@ -181,7 +201,7 @@
   min-width: 0;
 }
 .tb-menu-name {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 .tb-menu-mail {
@@ -191,15 +211,17 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 .tb-menu-role {
-  align-self: flex-start;
-  margin-top: 3px;
-  padding: 1px 8px;
+  display: inline-block;
+  margin: 0 10px 8px;
+  padding: 2px 9px;
   border-radius: var(--radius-pill);
   background: var(--surface-warm);
   color: var(--meta);
   font-size: 10.5px;
   font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .tb-menu-item {
@@ -222,12 +244,11 @@
 .tb-menu-item svg {
   width: 16px;
   height: 16px;
-  stroke: currentColor;
+  stroke: var(--meta);
   fill: none;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  color: var(--meta);
 }
 .tb-menu-item:hover {
   background: var(--surface-warm);
@@ -238,12 +259,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 10px;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 7px 10px;
+  border-top: 1px solid var(--border-soft);
+  margin-top: 6px;
 }
 .tb-menu-lang-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--fg);
+}
+.tb-menu-lang-label svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--meta);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .tb-menu-logout {
@@ -254,21 +289,24 @@
   color: var(--muted);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .tb-inner {
     gap: 14px;
-    padding: 0 14px;
+    padding: 0 16px;
+    height: 60px;
   }
   .tb-brand-sub {
     display: none;
   }
-  .tb-tab {
-    padding: 0 9px;
-    font-size: 13px;
+  .tb-profile-name {
+    display: none;
   }
-  .tb-tab::after {
-    left: 9px;
-    right: 9px;
+  .tb-profile {
+    padding: 5px;
+    gap: 4px;
+  }
+  .tb-tab {
+    padding: 7px 12px;
   }
 }
 
@@ -277,6 +315,6 @@
     display: none;
   }
   .tb-menu {
-    width: 244px;
+    width: 250px;
   }
 }
