@@ -246,7 +246,8 @@ export async function listListings(filter) {
   if (filter) {
     const { status, type, q, country, agentId, buildingId } = filter;
     if (status && status !== 'all') items = items.filter((i) => i.status === status);
-    if (type && type !== 'all') items = items.filter((i) => i.type === type);
+    // 'both' matches either side of the sale/rent filter.
+    if (type && type !== 'all') items = items.filter((i) => i.type === type || i.type === 'both');
     if (country && country !== 'all') items = items.filter((i) => i.country === country);
     if (buildingId) items = items.filter((i) => i.buildingId === buildingId);
     if (agentId) items = items.filter((i) => i.agentIds.indexOf(agentId) >= 0);
@@ -364,8 +365,8 @@ export async function getStats() {
     sold: sold.length,
     rented: items.filter((i) => i.status === 'rented').length,
     otherAgent: items.filter((i) => i.status === 'other_agent').length,
-    forSale: items.filter((i) => i.type === 'sale').length,
-    forRent: items.filter((i) => i.type === 'rent').length,
+    forSale: items.filter((i) => i.type === 'sale' || i.type === 'both').length,
+    forRent: items.filter((i) => i.type === 'rent' || i.type === 'both').length,
     totalValue: items.reduce((sum, i) => sum + (Number(i.price) || 0), 0),
     soldValue: sold.reduce((sum, i) => sum + (Number(i.price) || 0), 0),
     avgPrice: items.length ? Math.round(items.reduce((sum, i) => sum + (Number(i.price) || 0), 0) / items.length) : 0,

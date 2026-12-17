@@ -1554,3 +1554,105 @@
 .ls-page .ls-video-error {
   color: #b42318;
 }
+
+/* ── Money input: price and currency in one control ── */
+.ls-page .ls-money {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--motion),
+    box-shadow var(--motion);
+}
+.ls-page .ls-money:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.ls-page .ls-money-invalid {
+  border-color: #e03131;
+}
+.ls-page .ls-money-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--fg);
+}
+.ls-page .ls-money-cur {
+  padding: 0 10px;
+  border: none;
+  border-left: 1px solid var(--border-soft);
+  outline: none;
+  background: var(--surface-warm);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* ── Stepper ── */
+.ls-page .ls-step {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.ls-page .ls-step-btn {
+  width: 34px;
+  border: none;
+  background: var(--bg);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background var(--motion),
+    color var(--motion);
+}
+.ls-page .ls-step-btn:hover:not(:disabled) {
+  background: var(--surface-warm);
+  color: var(--fg);
+}
+.ls-page .ls-step-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.ls-page .ls-step-value {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+  text-align: center;
+}
+
+/* ── Compact card pickers for the details section ── */
+.ls-page .ls-ptype-grid-sm {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+}
+.ls-page .ls-ptype-btn-sm {
+  gap: 5px;
+  padding: 9px 6px;
+  font-size: 10.5px;
+}
+.ls-page .ls-ptype-btn-sm svg {
+  width: 19px;
+  height: 19px;
+}
