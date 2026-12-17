@@ -271,6 +271,7 @@
   transition:
     box-shadow var(--motion),
     transform var(--motion);
+  box-shadow: var(--card-shadow);
 }
 .ls-page .ls-card:hover {
   box-shadow: var(--shadow-card);

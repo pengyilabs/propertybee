@@ -1905,6 +1905,7 @@
   transition:
     box-shadow var(--motion),
     transform var(--motion);
+  box-shadow: var(--card-shadow);
 }
 
 .af-page .post-card:hover {
