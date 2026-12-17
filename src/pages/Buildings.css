@@ -29,29 +29,11 @@
   gap: 12px;
   min-width: 0;
 }
-.bg-page .bg-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
 .bg-page .bg-title {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
-}
-.bg-page .bg-subheading {
-  max-width: none;
-  margin: 0 auto;
-  padding: 0 28px 15px;
-  font-size: 13.5px;
-  color: var(--muted);
 }
 
 /* ── Buttons ── */
