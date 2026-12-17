@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useLang } from '../lib/i18n.jsx';
 import {
   listListings,
@@ -1227,13 +1228,13 @@ export default function AgentFeed() {
             <button type="button" className="af-btn af-btn-ai" onClick={openSettings}>
               <span>{t('af_ai_settings')}</span>
             </button>
-            <button type="button" className="af-btn af-btn-accent" onClick={openCreate}>
+            <Link to="/planner" className="af-btn af-btn-accent">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
               <span>{t('af_create_post')}</span>
-            </button>
+            </Link>
           </div>
         </div>
       </header>
