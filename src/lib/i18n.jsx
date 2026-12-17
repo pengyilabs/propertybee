@@ -30,7 +30,16 @@ export function LangProvider({ children }) {
         try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
         setLangState(next);
       },
-      t: (key) => (dict[key] !== undefined ? dict[key] : key)
+      // Optional params fill "{name}" placeholders in the string.
+      t: (key, params) => {
+        let out = dict[key] !== undefined ? dict[key] : key;
+        if (params) {
+          Object.keys(params).forEach((name) => {
+            out = out.replace(new RegExp('\\{' + name + '\\}', 'g'), String(params[name]));
+          });
+        }
+        return out;
+      }
     };
   }, [lang]);
 

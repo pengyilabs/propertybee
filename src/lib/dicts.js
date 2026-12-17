@@ -5,6 +5,7 @@ import listings from '../pages/Listings.dict.js';
 import buildings from '../pages/Buildings.dict.js';
 import agents from '../pages/Agents.dict.js';
 import account from '../pages/Account.dict.js';
+import planner from '../pages/Planner.dict.js';
 
 const LANGS = ['zh', 'en', 'fr', 'es'];
 const merged = {};
@@ -17,7 +18,8 @@ for (const l of LANGS) {
     listings[l] || {},
     buildings[l] || {},
     agents[l] || {},
-    account[l] || {}
+    account[l] || {},
+    planner[l] || {}
   );
 }
 export default merged;

@@ -191,9 +191,12 @@ function systemPrompt(listing, opts) {
     'Write in ' + outputLanguage(listing) + '.',
     'Never mention commission, fees, the owner or any phone number; deal terms are internal and must not appear.',
     'Use only the facts given by the user; never invent details.',
+    opts.templateBody ? 'House style for this brand: ' + opts.templateBody : '',
     'Respond with a single JSON object and nothing else: {"title": "...", "text": "...", "hashtags": "#tag1 #tag2"}',
     'text: at most about 100 words, short paragraphs. hashtags: 4 to 6 tags separated by spaces.',
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 function propertyPrompt(listing, building, opts) {

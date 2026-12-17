@@ -6,6 +6,7 @@ import Listings from './pages/Listings.jsx';
 import Buildings from './pages/Buildings.jsx';
 import Agents from './pages/Agents.jsx';
 import Account from './pages/Account.jsx';
+import Planner from './pages/Planner.jsx';
 import ResetPassword from './pages/ResetPassword.jsx';
 import AppShell from './components/AppShell.jsx';
 import { bootstrapSession, getRole } from './lib/session.js';
@@ -100,6 +101,14 @@ export default function App() {
         element={
           <Authed status={status} ownerOnly>
             <Agents />
+          </Authed>
+        }
+      />
+      <Route
+        path="/planner"
+        element={
+          <Authed status={status}>
+            <Planner />
           </Authed>
         }
       />

@@ -206,6 +206,46 @@ export async function getCompany() {
   return data;
 }
 
+// ------------------------------------------------------------ templates ---
+
+// Saved caption briefs. Design/layout choice stays client-side; only the
+// writing instructions are shared across the company.
+export async function listTextTemplates() {
+  const ctx = await getContext();
+  if (!ctx) return [];
+  const { data, error } = await supabase
+    .from('text_templates')
+    .select('id, name, channel, body')
+    .eq('company_id', ctx.companyId)
+    .order('created_at', { ascending: true });
+  if (error) {
+    console.error('text_templates', error);
+    return [];
+  }
+  return data || [];
+}
+
+export async function createTextTemplate({ name, channel, body }) {
+  const ctx = await getContext();
+  if (!ctx) throw new Error('Not signed in');
+  const id = randomId('tt-');
+  const { error } = await supabase.from('text_templates').insert({
+    id,
+    company_id: ctx.companyId,
+    name,
+    channel: channel || null,
+    body,
+    created_by: ctx.userId,
+  });
+  if (error) throw error;
+  return { id, name, channel: channel || null, body };
+}
+
+export async function deleteTextTemplate(id) {
+  const { error } = await supabase.from('text_templates').delete().eq('id', id);
+  if (error) throw error;
+}
+
 // -------------------------------------------------------------- listings ---
 
 function rowToListing(row) {
